@@ -1,7 +1,7 @@
 "use strict";
 
 const DictionaryLoader = require("./DictionaryLoader");
-import * as FileSystem from "expo-file-system";
+import { File } from "expo-file-system";
 import pako from "pako";
 import { Buffer } from "buffer";
 
@@ -31,9 +31,8 @@ ReactNativeDictionaryLoader.prototype.loadArrayBuffer = async function (
       throw new Error(`File not found: ${filename}`);
     }
 
-    const fileContents = await FileSystem.readAsStringAsync(uri, {
-      encoding: FileSystem.EncodingType.Base64,
-    });
+    const file = new File(uri);
+    const fileContents = await file.base64();
 
     // Convert the base64 string to a Buffer
     const buffer = Buffer.from(fileContents, "base64");
